@@ -928,7 +928,7 @@
       </div>
     </div>
     <p class="big-msg" id="oMsg"></p>
-    <p class="small"><span class="ja">食材ごとの値は Poore &amp; Nemecek 2018 の世界平均（Our World in Data）。動物の数は可食部（牛 約220 kg、豚 約80 kg、鶏 約1.3 kg）からの概算で、魚は数えていません。将来の死者は1,000トン・ルールの中央値（ありうる幅 約0.3〜3倍）。<br><b>温室効果ガス</b>：上の数字は、食べ物をつくるときの排出が減る分です（Poore &amp; Nemecek の値には、森を切ったときの排出もならして含まれます）。その下の「吸収」は、空いた土地に森や草原が戻ったときに植物が取りこむCO₂で、畜産の土地で失われている植物の炭素（Hayek ら 2021：152.5〔94.2〜207.1〕GtC、約25〜30年で吸収が頭打ち）を畜産の土地（約33〜40億 ha）で割り、1 m²あたり年0.3〜0.9 kg（中央0.5 kg）、最大30年分として計算しました。森が育つ場所なら年1.2〜1.5 kgほど（Cook-Patton ら 2020）ですが、乾いた草地ではずっと少なくなります。<b>空いた土地が実際に自然に戻されてはじめて</b>得られる分なので、別に示し、将来の死者の計算には入れていません。土の中の炭素も含めていません。</span><span class="en">Food values: Poore &amp; Nemecek 2018 global averages (Our World in Data). Animal counts are estimated from edible meat per animal (beef ~220 kg, pork ~80 kg, chicken ~1.3 kg); fish are not counted. Future deaths use the 1,000-ton rule central value (likely range ~0.3–3×).<br><b>Greenhouse gases</b>: the main figure is the drop in emissions from producing food (Poore &amp; Nemecek’s values include deforestation emissions, averaged in). The “uptake” below it is CO₂ that plants would take up if freed land returned to forest or grassland: the plant carbon missing from livestock land (Hayek et al. 2021: 152.5 [94.2–207.1] GtC, with uptake levelling off after ~25–30 years) divided by livestock land (~3.3–4.0 billion ha), giving 0.3–0.9 kg per m² a year (central 0.5 kg), for up to 30 years. Where forest can grow it is about 1.2–1.5 kg (Cook-Patton et al. 2020), but much less on dry grassland. It only happens <b>if the land is actually allowed to return to nature</b>, so it is shown separately and left out of the future-deaths figure. Soil carbon is not included.</span><span class="est"><span class="ja">私たちの概算</span><span class="en">our estimate</span></span></p>
+    <p class="small"><span class="ja">食材ごとの値は Poore &amp; Nemecek 2018 の世界平均（Our World in Data）。動物の数は可食部（牛 約220 kg、豚 約80 kg、鶏 約1.3 kg）からの概算で、魚は数えていません。将来の死者は1,000トン・ルールの中央値（ありうる幅 約0.3〜3倍）。<br><b>温室効果ガス</b>：上の数字は、食べ物をつくるときの排出が減る分です（Poore &amp; Nemecek の値には、森を切ったときの排出もならして含まれます）。その下の「吸収」は、空いた土地に森や草原が戻ったときに植物が取りこむCO₂で、畜産の土地で失われている植物の炭素（Hayek ら 2021：152.5〔94.2〜207.1〕GtC、約25〜30年で吸収が頭打ち）を畜産の土地（約33〜40億 ha）で割り、1 m²あたり年0.3〜0.9 kg（中央0.5 kg）、最大30年分として計算しました。森が育つ場所なら年1.2〜1.5 kgほど（Cook-Patton ら 2020）ですが、乾いた草地ではずっと少なくなります。<b>空いた土地が実際に自然に戻されてはじめて</b>得られる分なので別に示し、将来の死者も「減る排出だけ」と「吸収も含めた場合」を分けて示しています。土の中の炭素も含めていません。</span><span class="en">Food values: Poore &amp; Nemecek 2018 global averages (Our World in Data). Animal counts are estimated from edible meat per animal (beef ~220 kg, pork ~80 kg, chicken ~1.3 kg); fish are not counted. Future deaths use the 1,000-ton rule central value (likely range ~0.3–3×).<br><b>Greenhouse gases</b>: the main figure is the drop in emissions from producing food (Poore &amp; Nemecek’s values include deforestation emissions, averaged in). The “uptake” below it is CO₂ that plants would take up if freed land returned to forest or grassland: the plant carbon missing from livestock land (Hayek et al. 2021: 152.5 [94.2–207.1] GtC, with uptake levelling off after ~25–30 years) divided by livestock land (~3.3–4.0 billion ha), giving 0.3–0.9 kg per m² a year (central 0.5 kg), for up to 30 years. Where forest can grow it is about 1.2–1.5 kg (Cook-Patton et al. 2020), but much less on dry grassland. It only happens <b>if the land is actually allowed to return to nature</b>, so it is shown separately, and future deaths are given both with and without it. Soil carbon is not included.</span><span class="est"><span class="ja">私たちの概算</span><span class="en">our estimate</span></span></p>
   </div>
 </section>
 
@@ -1449,13 +1449,20 @@ function calc() {
   iconRow('oLandIc', courts, 'court', 24, u => ja ? `テニスコート${fmt(u)}面（${u === 1 ? '約261 m²' : `約${fmt(u * 261)} m²`}）` : `${fmt(u)} tennis court${u > 1 ? 's' : ''} (~${fmt(u * 261)} m²)`,
     years === 1
       ? (ja ? '1年間、これだけの土地が空きます。' : 'This much land is freed for a year.')
-      : (ja ? `毎年約${fmt(courts / years, 1)}面分ずつ空き、${years}年分を足した広さです（1年間だけ空けるなら、これだけの土地）。` : `About ${fmt(courts / years, 1)} courts are freed each year; this is the total over ${years} years (as if this much land were freed for one year).`));
+      : (ja ? `テニスコート約${fmt(courts / years, 1)}面分の土地が、${years}年間ずっと空いた状態になります。ここには、その${years}年分を足し合わせて並べています。` : `Land the size of about ${fmt(courts / years, 1)} tennis courts stays free for all ${years} years. The courts here add up those ${years} years.`));
   iconRow('oWaterIc', water / 200, 'tub', 20, u => ja ? `浴槽${fmt(u)}杯（約${fmt(u * 200)} L）` : `${fmt(u)} bathtub${u > 1 ? 's' : ''} (~${fmt(u * 200)} L)`, '');
   $('oWater').innerHTML = `${fmt(water / 1000, water < 10000 ? 1 : 0)} m³<small>${ja ? `浴槽 約${fmt(water / 200)}杯分` : `≈ ${fmt(water / 200)} bathtubs`}</small>`;
   // 将来の死者 1人 = CO₂ 3,664 t → 何人が同じ選択をすると1人を救えるか
   // 1人あたりで計算（仲間の人数で割り戻す）
   const deaths = ghg / ppl / 1000 / CO2_PER_DEATH;
   const people = deaths > 0 ? sig2(1 / deaths) : 0, japan = sig2(124e6 * deaths);
+  // 空いた土地に植生が戻る吸収分も含めた場合（私たちの概算）
+  const deathsR = (ghg + reg) / ppl / 1000 / CO2_PER_DEATH;
+  const peopleR = deathsR > 0 ? sig2(1 / deathsR) : 0, japanR = sig2(124e6 * deathsR);
+  const regTxt = reg > 0
+    ? (ja ? `空いた土地に森や草原が戻る分（吸収）も含めると、<b>約${fmt(peopleR)}人</b>で1人、日本の全員なら<b>約${fmt(japanR)}人</b>になります（吸収分は幅の大きい概算です）。`
+          : ` Counting the uptake if freed land returns to forest or grassland, it takes <b>about ${fmt(peopleR)} people</b> per death prevented, and everyone in Japan would prevent <b>about ${fmt(japanR)}</b> (the uptake is a rough estimate with a wide range).`)
+    : '';
   const cutJa = cut === 1 ? 'すべて' : cut === 0.5 ? '半分' : '7割', cutEn = cut === 1 ? 'all' : cut === 0.5 ? 'half' : '70%';
   // 「あなた一人がすべて替える」と比べて何倍か
   const vsAll = ppl * cut;
@@ -1467,6 +1474,7 @@ function calc() {
     : (ja
       ? `${friends ? `あなたと${friends}人が、` : ''}肉と魚の${cutJa}を植物性に替えると、${years}年で<b>${fmt(animals)}の動物</b>が生きられます。${team}そして<b>約${fmt(people)}人</b>が同じ選択をすると、気候変動による将来の死を<b>1人</b>防げる計算です。日本の全員（約1.24億人）が同じ選択をすれば、<b>約${fmt(japan)}人</b>です。`
       : `${friends ? `If you and ${friends} others replace` : 'Replace'} ${cutEn} of your meat and fish with plants, ${friends ? 'then' : 'and'} over ${years} year${years > 1 ? 's' : ''} <b>${fmt(animals)} animals</b> get to live.${team} And if <b>about ${fmt(people)} people</b> made the same switch, that would prevent <b>one</b> future climate death. If everyone in Japan (124 million) did: <b>about ${fmt(japan)}</b>.`)
+    + (n === 0 ? '' : regTxt)
     + `<span class="est">${ja ? '私たちの概算' : 'our estimate'}</span>`;
   for (const k of MEALS) { const o = $('o-' + k); if (o) o.textContent = meals[k] + (ja ? ' 回' : ''); }
   // いま → 替えたあと（1人・1週間）
