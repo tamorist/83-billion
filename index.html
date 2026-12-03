@@ -232,7 +232,11 @@
   .swap .lg { display: flex; justify-content: space-between; gap: 10px; font-size: 13px; }
   .swap .lg span:first-child { color: #e0a989; }
   .swap .lg span:last-child { color: #8fcfa9; text-align: right; }
-  .out .row:has(+ .ig) { border-bottom: 0; padding-bottom: 6px; }
+  .out .row:has(+ .ig), .out .row:has(+ .row.sub) { border-bottom: 0; padding-bottom: 6px; }
+  .out .row.sub { padding-top: 0; }
+  .out .row.sub .k { font-size: 13px; color: #8fcfa9; }
+  .out .row.sub .v { font-size: 20px; color: #8fcfa9; }
+  .ig i.leaf { width: 13px; height: 13px; background: #6fbf8a; border-radius: 4px; }
   .ig { padding: 2px 0 12px; border-bottom: 1px solid #2c302b; }
   .out .ig:last-child { border-bottom: 0; padding-bottom: 0; }
   .ig .cg { display: flex; flex-wrap: wrap; align-items: center; gap: 3px; max-height: 260px; overflow: hidden; }
@@ -915,6 +919,7 @@
         <div class="row"><span class="k"><span class="ja">救える動物</span><span class="en">Animals spared</span></span><span class="v num" id="oAnimals"></span></div>
         <div class="animals" id="oDots" aria-hidden="true"></div>
         <div class="row"><span class="k"><span class="ja">減らせる温室効果ガス</span><span class="en">Greenhouse gases avoided</span></span><span class="v num" id="oGhg"></span></div>
+        <div class="row sub"><span class="k"><span class="ja">＋ 空いた土地に森や草原が戻れば（吸収）</span><span class="en">+ if freed land returns to forest or grassland (uptake)</span></span><span class="v num" id="oRegrow"></span></div>
         <div class="ig" id="oGhgIc"></div>
         <div class="row"><span class="k"><span class="ja">空く土地</span><span class="en">Land freed</span></span><span class="v num" id="oLand"></span></div>
         <div class="ig" id="oLandIc"></div>
@@ -923,7 +928,7 @@
       </div>
     </div>
     <p class="big-msg" id="oMsg"></p>
-    <p class="small"><span class="ja">食材ごとの値は Poore &amp; Nemecek 2018 の世界平均（Our World in Data）。動物の数は可食部（牛 約220 kg、豚 約80 kg、鶏 約1.3 kg）からの概算で、魚は数えていません。将来の死者は1,000トン・ルールの中央値（ありうる幅 約0.3〜3倍）。</span><span class="en">Food values: Poore &amp; Nemecek 2018 global averages (Our World in Data). Animal counts are estimated from edible meat per animal (beef ~220 kg, pork ~80 kg, chicken ~1.3 kg); fish are not counted. Future deaths use the 1,000-ton rule central value (likely range ~0.3–3×).</span><span class="est"><span class="ja">私たちの概算</span><span class="en">our estimate</span></span></p>
+    <p class="small"><span class="ja">食材ごとの値は Poore &amp; Nemecek 2018 の世界平均（Our World in Data）。動物の数は可食部（牛 約220 kg、豚 約80 kg、鶏 約1.3 kg）からの概算で、魚は数えていません。将来の死者は1,000トン・ルールの中央値（ありうる幅 約0.3〜3倍）。<br><b>温室効果ガス</b>：上の数字は、食べ物をつくるときの排出が減る分です（Poore &amp; Nemecek の値には、森を切ったときの排出もならして含まれます）。その下の「吸収」は、空いた土地に森や草原が戻ったときに植物が取りこむCO₂で、畜産の土地で失われている植物の炭素（Hayek ら 2021：152.5〔94.2〜207.1〕GtC、約25〜30年で吸収が頭打ち）を畜産の土地（約33〜40億 ha）で割り、1 m²あたり年0.3〜0.9 kg（中央0.5 kg）、最大30年分として計算しました。森が育つ場所なら年1.2〜1.5 kgほど（Cook-Patton ら 2020）ですが、乾いた草地ではずっと少なくなります。<b>空いた土地が実際に自然に戻されてはじめて</b>得られる分なので、別に示し、将来の死者の計算には入れていません。土の中の炭素も含めていません。</span><span class="en">Food values: Poore &amp; Nemecek 2018 global averages (Our World in Data). Animal counts are estimated from edible meat per animal (beef ~220 kg, pork ~80 kg, chicken ~1.3 kg); fish are not counted. Future deaths use the 1,000-ton rule central value (likely range ~0.3–3×).<br><b>Greenhouse gases</b>: the main figure is the drop in emissions from producing food (Poore &amp; Nemecek’s values include deforestation emissions, averaged in). The “uptake” below it is CO₂ that plants would take up if freed land returned to forest or grassland: the plant carbon missing from livestock land (Hayek et al. 2021: 152.5 [94.2–207.1] GtC, with uptake levelling off after ~25–30 years) divided by livestock land (~3.3–4.0 billion ha), giving 0.3–0.9 kg per m² a year (central 0.5 kg), for up to 30 years. Where forest can grow it is about 1.2–1.5 kg (Cook-Patton et al. 2020), but much less on dry grassland. It only happens <b>if the land is actually allowed to return to nature</b>, so it is shown separately and left out of the future-deaths figure. Soil carbon is not included.</span><span class="est"><span class="ja">私たちの概算</span><span class="en">our estimate</span></span></p>
   </div>
 </section>
 
@@ -1138,6 +1143,9 @@
       <li><a href="https://doi.org/10.1126/science.aaq0216">Poore, J. &amp; Nemecek, T. (2018). Reducing food’s environmental impacts through producers and consumers. Science 360: 987–992</a>; <a href="https://ourworldindata.org/environmental-impacts-of-food">Our World in Data: Environmental impacts of food</a> <span class="use"><span class="ja">食材別の温室効果ガス・土地・水・富栄養化、農地77%でカロリー18%・たんぱく質37%、食の排出の内訳（畜産・漁業31%＋家畜の土地利用16%＋飼料6%）、食べ方別の農地</span><span class="en">Per-food footprints; 77% of farmland for 18% of calories and 37% of protein; food-emission breakdown; land use by diet</span></span></li>
       <li><a href="https://doi.org/10.1016/j.gloenvcha.2019.03.002">Pendrill, F. et al. (2019). Agricultural and forestry trade drives large share of tropical deforestation emissions. Global Environmental Change 56: 1–10</a> <span class="use"><span class="ja">熱帯の森林破壊による排出 年約26億 t CO₂（2010〜2014年）、その29〜39%が国際貿易による。世界のCO₂の約6.5%という比較は <a href="https://ourworldindata.org/carbon-deforestation-trade">Our World in Data</a></span><span class="en">Tropical deforestation emissions ~2.6 Gt CO₂/yr (2010–2014); 29–39% driven by international trade. The 6.5%-of-global-CO₂ comparison is from <a href="https://ourworldindata.org/carbon-deforestation-trade">Our World in Data</a></span></span></li>
       <li><a href="https://ourworldindata.org/drivers-of-deforestation">Ritchie, H. (2021). Drivers of deforestation. Our World in Data</a> <span class="use"><span class="ja">森林減少の95%が熱帯、牛肉・大豆・パーム油で約6割、大豆の77%が飼料・7%が直接の食用（2018年）、セラードへの移動</span><span class="en">95% of deforestation in the tropics; beef, soy and palm ~60%; 77% of soy for feed, 7% eaten directly (2018); shift to the Cerrado</span></span></li>
+      <li><a href="https://doi.org/10.1038/s41893-020-00603-4">Hayek, M.N. et al. (2021). The carbon opportunity cost of animal-sourced food production on land. Nature Sustainability 4: 21–24</a> <span class="use"><span class="ja">畜産の土地で失われている植物の炭素 152.5（94.2〜207.1）GtC、うち牧草地72%。吸収は熱帯林で約25年、温帯林で約30年で頭打ち。計算機の「吸収」の元（1 m²あたりにするのは私たちの概算）</span><span class="en">152.5 (94.2–207.1) GtC of plant carbon missing from livestock land, 72% of it on pasture; uptake levels off after ~25 years (tropical) to ~30 years (temperate). Basis of the calculator’s “uptake” (per-m² figure is our estimate)</span></span></li>
+      <li><a href="https://doi.org/10.1038/s41586-020-2686-x">Cook-Patton, S.C. et al. (2020). Mapping carbon accumulation potential from global natural forest regrowth. Nature 585: 545–550</a> <span class="use"><span class="ja">自然に再生する森の最初の30年：349〜678百万 haで地上部 年3.98〜5.86 Gt CO₂、根などに年1.36〜1.99 Gt CO₂（1 haあたり年約12〜15 t）</span><span class="en">First 30 years of natural forest regrowth: 3.98–5.86 Gt CO₂ a year aboveground plus 1.36–1.99 Gt belowground on 349–678 Mha (~12–15 t per ha a year)</span></span></li>
+      <li><a href="https://ourworldindata.org/global-land-for-agriculture">Ritchie, H. &amp; Roser, M. Half of the world’s habitable land is used for agriculture. Our World in Data</a> <span class="use"><span class="ja">農地 約4,800万 km²のうち、畜産（牧草地と飼料用の畑）が約3,800万 km²</span><span class="en">Of ~48 million km² of farmland, livestock (pasture and feed crops) uses ~38 million km²</span></span></li>
       <li><a href="https://ourworldindata.org/grapher/deforestation-by-commodity">Pendrill, F. et al. (2019) via Our World in Data</a> <span class="use"><span class="ja">熱帯の森林破壊の41%が牛の牧草地</span><span class="en">41% of tropical deforestation from cattle pasture</span></span></li>
       <li><a href="https://doi.org/10.3389/fpsyg.2019.02323">Parncutt, R. (2019). Frontiers in Psychology 10: 2323</a>; <a href="https://doi.org/10.3390/en16166074">Pearce, J.M. &amp; Parncutt, R. (2023). Energies 16: 6074</a> <span class="use"><span class="ja">1,000トン・ルール（炭素1,000 tで将来の死者1人、幅300〜3,000 t）</span><span class="en">The 1,000-ton rule (one future death per 1,000 t carbon; 300–3,000 t)</span></span></li>
       <li><a href="https://www.iarc.who.int/wp-content/uploads/2018/07/pr240_E.pdf">IARC (2015). Monographs evaluate consumption of red meat and processed meat</a> <span class="use"><span class="ja">加工肉 Group 1、赤身肉 2A、50 g/日で大腸がん18%</span><span class="en">Processed meat Group 1, red meat 2A, 18% per 50 g/day</span></span></li>
@@ -1376,6 +1384,10 @@ function renderCmp() {
 const MEALS = ['beef', 'pork', 'chicken', 'fish'];
 const meals = { beef: 1, pork: 3, chicken: 3, fish: 2 };
 const PORTION = 0.12, TOFU = 0.15;
+// 空いた土地に自然の植生が戻ったときのCO₂吸収 kg/m²/年（30年で頭打ち）。
+// Hayek ら（2021）：畜産の土地で失われている植物の炭素 152.5（94.2〜207.1）GtC、約25〜30年で吸収が飽和。
+// 畜産の土地 約33〜40億 ha（Our World in Data では約38億 ha）で割ると 約3〜9 t CO₂/ha/年、中央 約5。私たちの概算。
+const REGROW = { lo: 0.3, mid: 0.5, hi: 0.9 };
 const YEARS = [1, 10, 50];
 let years = 10;
 const CUTS = [0.5, 0.7, 1];
@@ -1391,15 +1403,20 @@ function renderSliders() {
   $('yrs').innerHTML = YEARS.map(y => `<button aria-pressed="${y === years}" data-y="${y}">${y}${lang === 'ja' ? ' 年' : (y === 1 ? ' year' : ' years')}</button>`).join('');
   $('frs').innerHTML = FRIENDS.map(f => `<button aria-pressed="${f === friends}" data-fr="${f}">${f === 0 ? (lang === 'ja' ? 'あなただけ' : 'Just you') : (lang === 'ja' ? `＋${f}人` : `+${f}`)}</button>`).join('');
 }
-function iconRow(id, count, cls, w, unitTxt, note) {
+function iconRow(id, count, cls, w, unitTxt, note, extra) {
   const el = $(id); if (!el) return;
-  if (!(count >= 0.05)) { el.innerHTML = ''; return; }
-  let unit = 1; while (count / unit > 200) unit *= 10;
-  const tier = unit === 1 ? '' : ` t${Math.min(3, Math.log10(unit))}`, cn = count / unit;
-  let h = '';
-  for (let i = 0; i < Math.floor(cn); i++) h += `<i class="${cls}${tier}"></i>`;
-  if (cn % 1 >= 0.05) h += `<i class="${cls}${tier} part" style="width:${((cn % 1) * w).toFixed(1)}px"></i>`;
-  el.innerHTML = `<div class="cg" aria-hidden="true">${h}</div><p class="small"><i class="${cls}${tier}"></i> ${lang === 'ja' ? '1つ＝' : '1 = '}${unitTxt(unit)}${lang === 'ja' ? '。' : '. '}${note}</p>`;
+  const total = count + (extra ? extra.count : 0);
+  if (!(total >= 0.05)) { el.innerHTML = ''; return; }
+  let unit = 1; while (total / unit > 200) unit *= 10;
+  const tier = unit === 1 ? '' : ` t${Math.min(3, Math.log10(unit))}`;
+  const seg = (c, k) => {
+    const cn = c / unit; let h = '';
+    for (let i = 0; i < Math.floor(cn); i++) h += `<i class="${k}${tier}"></i>`;
+    if (cn % 1 >= 0.05) h += `<i class="${k}${tier} part" style="width:${((cn % 1) * w).toFixed(1)}px"></i>`;
+    return h;
+  };
+  const ja = lang === 'ja';
+  el.innerHTML = `<div class="cg" aria-hidden="true">${seg(count, cls)}${extra ? seg(extra.count, extra.cls) : ''}</div><p class="small"><i class="${cls}${tier}"></i> ${ja ? '1つ＝' : '1 = '}${unitTxt(unit)}${extra ? `${ja ? `（${extra.lab0}）　` : ` (${extra.lab0}), `}<i class="${extra.cls}${tier}"></i> ${extra.lab}` : ''}${ja ? '。' : '. '}${note}</p>`;
 }
 function calc() {
   let ghg = 0, land = 0, water = 0, animals = 0, n = 0;
@@ -1417,13 +1434,22 @@ function calc() {
   for (const k of ['beef', 'pork', 'chicken']) for (let i = 0; i < Math.round(per[k]) && dots.length < 400; i++) dots.push(ICON[k]);
   $('oDots').textContent = dots.join('') + (animals > 400.5 ? ' …' : '');
   $('oGhg').innerHTML = ghg >= 1000 ? `${fmt(ghg / 1000, 1)} t<small>CO₂e</small>` : `${fmt(ghg)} kg<small>CO₂e</small>`;
-  $('oLand').innerHTML = `${fmt(land)} m²<small>${ja ? `テニスコート約${fmt(land / 261, 1)}面分（1年間）` : `≈ ${fmt(land / 261, 1)} tennis courts (for a year)`}</small>`;
+  $('oLand').innerHTML = `${fmt(land)} m²<small>${ja ? `テニスコート約${fmt(land / 261, 1)}面分${years > 1 ? `（${years}年分の合計）` : '（1年間）'}` : `≈ ${fmt(land / 261, 1)} tennis courts ${years > 1 ? `(${years}-year total)` : '(for a year)'}`}</small>`;
   // アイコンで量を見せる。多いときは 1つ＝10・100・1000 にまとめ、色を変える
+  // 空いた土地に植生が戻ったときの吸収（kg CO₂/m²/年、最大30年で頭打ち）— 私たちの概算
+  const regYrs = Math.min(years, 30), regBase = land / years * regYrs;
+  const reg = regBase * REGROW.mid, regLo = regBase * REGROW.lo, regHi = regBase * REGROW.hi;
+  const tt = v => v >= 1000 ? `${fmt(v / 1000, 1)} t` : `${fmt(v)} kg`;
+  $('oRegrow').innerHTML = `${ja ? '約' : '~'}${tt(reg)}<small>${ja ? `幅 ${tt(regLo)}〜${tt(regHi)}${years > 30 ? '・30年で頭打ち' : ''}・私たちの概算` : `range ${tt(regLo)}–${tt(regHi)}${years > 30 ? ' · levels off after 30 years' : ''} · our estimate`}</small>`;
   iconRow('oGhgIc', ghg / 100, 'co2', 13, u => u >= 10 ? (ja ? `CO₂換算 ${fmt(u / 10)} t` : `${fmt(u / 10)} t CO₂e`) : (ja ? 'CO₂換算 100 kg' : '100 kg CO₂e'),
-    ja ? `日本人1人の1年分の排出（約8.6 t）の約${fmt(ghg / 1000 / 8.6, 1)}年分です。` : `That’s about ${fmt(ghg / 1000 / 8.6, 1)} years of an average Japanese person’s emissions (~8.6 t a year).`);
+    ja ? `合わせると、日本人1人の1年分の排出（約8.6 t）の約${fmt((ghg + reg) / 1000 / 8.6, 1)}年分です（減る排出だけなら約${fmt(ghg / 1000 / 8.6, 1)}年分）。`
+       : `Together that’s about ${fmt((ghg + reg) / 1000 / 8.6, 1)} years of an average Japanese person’s emissions (~8.6 t a year); ${fmt(ghg / 1000 / 8.6, 1)} years from the avoided emissions alone.`,
+    { count: reg / 100, cls: 'leaf', lab0: ja ? '減る排出' : 'avoided emissions', lab: ja ? '植生が吸収する分（中央値）' : 'taken up by regrowth (central value)' });
   const courts = land / 261;
   iconRow('oLandIc', courts, 'court', 24, u => ja ? `テニスコート${fmt(u)}面（${u === 1 ? '約261 m²' : `約${fmt(u * 261)} m²`}）` : `${fmt(u)} tennis court${u > 1 ? 's' : ''} (~${fmt(u * 261)} m²)`,
-    ja ? `${years}年分を足すと、1年間これだけの土地が空くのと同じです（毎年なら約${fmt(courts / years, 1)}面分ずつ）。` : `Added up over ${years} year${years > 1 ? 's' : ''}, it equals this much land freed for one year (about ${fmt(courts / years, 1)} courts each year).`);
+    years === 1
+      ? (ja ? '1年間、これだけの土地が空きます。' : 'This much land is freed for a year.')
+      : (ja ? `毎年約${fmt(courts / years, 1)}面分ずつ空き、${years}年分を足した広さです（1年間だけ空けるなら、これだけの土地）。` : `About ${fmt(courts / years, 1)} courts are freed each year; this is the total over ${years} years (as if this much land were freed for one year).`));
   iconRow('oWaterIc', water / 200, 'tub', 20, u => ja ? `浴槽${fmt(u)}杯（約${fmt(u * 200)} L）` : `${fmt(u)} bathtub${u > 1 ? 's' : ''} (~${fmt(u * 200)} L)`, '');
   $('oWater').innerHTML = `${fmt(water / 1000, water < 10000 ? 1 : 0)} m³<small>${ja ? `浴槽 約${fmt(water / 200)}杯分` : `≈ ${fmt(water / 200)} bathtubs`}</small>`;
   // 将来の死者 1人 = CO₂ 3,664 t → 何人が同じ選択をすると1人を救えるか
