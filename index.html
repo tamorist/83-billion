@@ -1434,10 +1434,12 @@ function calc() {
   for (const k of ['beef', 'pork', 'chicken']) for (let i = 0; i < Math.round(per[k]) && dots.length < 400; i++) dots.push(ICON[k]);
   $('oDots').textContent = dots.join('') + (animals > 400.5 ? ' …' : '');
   $('oGhg').innerHTML = ghg >= 1000 ? `${fmt(ghg / 1000, 1)} t<small>CO₂e</small>` : `${fmt(ghg)} kg<small>CO₂e</small>`;
-  $('oLand').innerHTML = `${fmt(land)} m²<small>${ja ? `テニスコート約${fmt(land / 261, 1)}面分${years > 1 ? `（${years}年分の合計）` : '（1年間）'}` : `≈ ${fmt(land / 261, 1)} tennis courts ${years > 1 ? `(${years}-year total)` : '(for a year)'}`}</small>`;
+  // 土地は「広さ」：毎年同じ土地を使わずにすむので、期間をのばしても広さは積み上がらない（area = m²·年 ÷ 年）
+  const area = land / years;
+  $('oLand').innerHTML = `${fmt(area)} m²<small>${ja ? `テニスコート約${fmt(area / 261, 1)}面分（続けるあいだ、ずっと）` : `≈ ${fmt(area / 261, 1)} tennis courts (for as long as you keep it up)`}</small>`;
   // アイコンで量を見せる。多いときは 1つ＝10・100・1000 にまとめ、色を変える
   // 空いた土地に植生が戻ったときの吸収（kg CO₂/m²/年、最大30年で頭打ち）— 私たちの概算
-  const regYrs = Math.min(years, 30), regBase = land / years * regYrs;
+  const regYrs = Math.min(years, 30), regBase = area * regYrs;
   const reg = regBase * REGROW.mid, regLo = regBase * REGROW.lo, regHi = regBase * REGROW.hi;
   const tt = v => v >= 1000 ? `${fmt(v / 1000, 1)} t` : `${fmt(v)} kg`;
   $('oRegrow').innerHTML = `${ja ? '約' : '~'}${tt(reg)}<small>${ja ? `幅 ${tt(regLo)}〜${tt(regHi)}${years > 30 ? '・30年で頭打ち' : ''}・私たちの概算` : `range ${tt(regLo)}–${tt(regHi)}${years > 30 ? ' · levels off after 30 years' : ''} · our estimate`}</small>`;
@@ -1445,11 +1447,9 @@ function calc() {
     ja ? `合わせると、日本人1人の1年分の排出（約8.6 t）の約${fmt((ghg + reg) / 1000 / 8.6, 1)}年分です（減る排出だけなら約${fmt(ghg / 1000 / 8.6, 1)}年分）。`
        : `Together that’s about ${fmt((ghg + reg) / 1000 / 8.6, 1)} years of an average Japanese person’s emissions (~8.6 t a year); ${fmt(ghg / 1000 / 8.6, 1)} years from the avoided emissions alone.`,
     { count: reg / 100, cls: 'leaf', lab0: ja ? '減る排出' : 'avoided emissions', lab: ja ? '植生が吸収する分（中央値）' : 'taken up by regrowth (central value)' });
-  const courts = land / 261;
-  iconRow('oLandIc', courts, 'court', 24, u => ja ? `テニスコート${fmt(u)}面（${u === 1 ? '約261 m²' : `約${fmt(u * 261)} m²`}）` : `${fmt(u)} tennis court${u > 1 ? 's' : ''} (~${fmt(u * 261)} m²)`,
-    years === 1
-      ? (ja ? '1年間、これだけの土地が空きます。' : 'This much land is freed for a year.')
-      : (ja ? `テニスコート約${fmt(courts / years, 1)}面分の土地が、${years}年間ずっと空いた状態になります。ここには、その${years}年分を足し合わせて並べています。` : `Land the size of about ${fmt(courts / years, 1)} tennis courts stays free for all ${years} years. The courts here add up those ${years} years.`));
+  iconRow('oLandIc', area / 261, 'court', 24, u => ja ? `テニスコート${fmt(u)}面（${u === 1 ? '約261 m²' : `約${fmt(u * 261)} m²`}）` : `${fmt(u)} tennis court${u > 1 ? 's' : ''} (~${fmt(u * 261)} m²)`,
+    ja ? 'この広さの土地が、食べ方を続けるあいだずっと空きます。毎年使わずにすむのは同じ土地なので、期間をのばしても広さは増えません（増えるのは、仲間が増えたとき）。'
+       : 'This much land stays free for as long as you keep eating this way. It is the same land each year, so a longer period doesn’t make it bigger (more people does).');
   iconRow('oWaterIc', water / 200, 'tub', 20, u => ja ? `浴槽${fmt(u)}杯（約${fmt(u * 200)} L）` : `${fmt(u)} bathtub${u > 1 ? 's' : ''} (~${fmt(u * 200)} L)`, '');
   $('oWater').innerHTML = `${fmt(water / 1000, water < 10000 ? 1 : 0)} m³<small>${ja ? `浴槽 約${fmt(water / 200)}杯分` : `≈ ${fmt(water / 200)} bathtubs`}</small>`;
   // 将来の死者 1人 = CO₂ 3,664 t → 何人が同じ選択をすると1人を救えるか
