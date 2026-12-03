@@ -210,8 +210,9 @@
   .srow input { grid-column: 1 / -1; width: 100%; accent-color: #8fcfa9; }
   .out .row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 12px 0; border-bottom: 1px solid #2c302b; }
   .out .row:last-child { border-bottom: 0; }
-  .out .row .k { font-size: 14px; color: #bdbab1; }
+  .out .row .k { font-size: 14px; color: #bdbab1; flex-shrink: 0; max-width: 52%; }
   .out .row .v { font-size: 26px; font-weight: 900; text-align: right; }
+  .out .row .v small.nobe { margin-top: 2px; color: #a8a59c; }
   .out .row .v small { display: block; font-size: 12px; font-weight: 400; color: #807d75; }
   .yrs { display: flex; gap: 6px; flex-wrap: wrap; margin: 4px 0 8px; }
   .yrs button { font: inherit; font-size: 12px; background: transparent; color: #bdbab1; border: 1px solid #3a3f39; border-radius: 999px; padding: 4px 11px; cursor: pointer; }
@@ -1436,7 +1437,8 @@ function calc() {
   $('oGhg').innerHTML = ghg >= 1000 ? `${fmt(ghg / 1000, 1)} t<small>CO₂e</small>` : `${fmt(ghg)} kg<small>CO₂e</small>`;
   // 土地は「広さ」：毎年同じ土地を使わずにすむので、期間をのばしても広さは積み上がらない（area = m²·年 ÷ 年）
   const area = land / years;
-  $('oLand').innerHTML = `${fmt(area)} m²<small>${ja ? `テニスコート約${fmt(area / 261, 1)}面分（続けるあいだ、ずっと）` : `≈ ${fmt(area / 261, 1)} tennis courts (for as long as you keep it up)`}</small>`;
+  $('oLand').innerHTML = `${fmt(area)} m²<small>${ja ? `テニスコート約${fmt(area / 261, 1)}面分（続けるあいだ、ずっと）` : `≈ ${fmt(area / 261, 1)} tennis courts (for as long as you keep it up)`}</small>`
+    + (years > 1 ? `<small class="nobe">${ja ? `${years}年間で のべ ${fmt(land)} m²・年（テニスコート約${fmt(land / 261)}面・年）` : `over ${years} years: ${fmt(land)} m²·years (≈ ${fmt(land / 261)} court-years)`}</small>` : '');
   // アイコンで量を見せる。多いときは 1つ＝10・100・1000 にまとめ、色を変える
   // 空いた土地に植生が戻ったときの吸収（kg CO₂/m²/年、最大30年で頭打ち）— 私たちの概算
   const regYrs = Math.min(years, 30), regBase = area * regYrs;
@@ -1448,8 +1450,9 @@ function calc() {
        : `Together that’s about ${fmt((ghg + reg) / 1000 / 8.6, 1)} years of an average Japanese person’s emissions (~8.6 t a year); ${fmt(ghg / 1000 / 8.6, 1)} years from the avoided emissions alone.`,
     { count: reg / 100, cls: 'leaf', lab0: ja ? '減る排出' : 'avoided emissions', lab: ja ? '植生が吸収する分（中央値）' : 'taken up by regrowth (central value)' });
   iconRow('oLandIc', area / 261, 'court', 24, u => ja ? `テニスコート${fmt(u)}面（${u === 1 ? '約261 m²' : `約${fmt(u * 261)} m²`}）` : `${fmt(u)} tennis court${u > 1 ? 's' : ''} (~${fmt(u * 261)} m²)`,
-    ja ? 'この広さの土地が、食べ方を続けるあいだずっと空きます。毎年使わずにすむのは同じ土地なので、期間をのばしても広さは増えません（増えるのは、仲間が増えたとき）。'
-       : 'This much land stays free for as long as you keep eating this way. It is the same land each year, so a longer period doesn’t make it bigger (more people does).');
+    (ja ? 'この広さの土地が、食べ方を続けるあいだずっと空きます。毎年使わずにすむのは同じ土地なので、期間をのばしても広さは増えません（増えるのは、仲間が増えたとき）。'
+       : 'This much land stays free for as long as you keep eating this way. It is the same land each year, so a longer period doesn’t make it bigger (more people does).')
+    + (years > 1 ? (ja ? `「のべ」は広さ×年数で、この土地が空いている期間の長さを表します。森や草原が戻ったときの吸収は、こちらをもとに計算しています。` : ` “Area × years” measures how long the land stays free; the regrowth uptake is calculated from it.`) : ''));
   iconRow('oWaterIc', water / 200, 'tub', 20, u => ja ? `浴槽${fmt(u)}杯（約${fmt(u * 200)} L）` : `${fmt(u)} bathtub${u > 1 ? 's' : ''} (~${fmt(u * 200)} L)`, '');
   $('oWater').innerHTML = `${fmt(water / 1000, water < 10000 ? 1 : 0)} m³<small>${ja ? `浴槽 約${fmt(water / 200)}杯分` : `≈ ${fmt(water / 200)} bathtubs`}</small>`;
   // 将来の死者 1人 = CO₂ 3,664 t → 何人が同じ選択をすると1人を救えるか
