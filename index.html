@@ -288,7 +288,17 @@
   .alegend b { color: var(--red); }
   .amz .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin-top: 14px; }
   .amz .facts div { font-size: 13.5px; }
-  .amz .facts b { display: block; font-size: 24px; font-weight: 900; }
+  .amz .facts > div > b { display: block; font-size: 24px; font-weight: 900; }
+  .dbar { display: flex; height: 34px; border-radius: 8px; overflow: hidden; margin: 8px 0 6px; }
+  .dbar span { display: flex; align-items: center; justify-content: center; font-size: 12.5px; font-weight: 700; color: #fff; white-space: nowrap; overflow: hidden; }
+  .defo h4 { margin: 18px 0 0; font-size: 15px; }
+  .defo .three { margin-top: 16px; background: var(--bg2); border-left: 4px solid var(--red); border-radius: 0 12px 12px 0; padding: 12px 16px; font-size: 14.5px; }
+  .defo .three ol { margin: 6px 0 0; padding-left: 1.4em; }
+  .rwcard.swcard { background: #26292e; }
+  .rwcard.swcard:hover { background: #1d2024; }
+  .rwcard.swcard small { color: #f0a59c; }
+  .rwcard.swcard .go { color: #b8402f; }
+  .rwcard.swcard span.d { color: #d6d4cf; }
   .limits { margin-top: 40px; background: var(--dark); color: #efece4; border-radius: 18px; padding: 28px 22px; }
   .limits h3 { font-size: clamp(22px, 4.2vw, 30px); line-height: 1.4; margin: 6px 0 12px; }
   .limits .eyebrow { color: #9d9a91; margin: 0; }
@@ -672,6 +682,40 @@
       <p class="small" style="margin-bottom:0"><span class="ja">森林破壊は、政策と需要しだいで大きく減らせることがすでに示されています。牛肉と飼料の需要を減らすことは、森が限界を越えないための余裕を生みます。ブラジルは牛肉・大豆・鶏肉の世界有数の輸出国で、日本もブラジル産の鶏肉や大豆を輸入しています。約17%は流域全体の値（ブラジル側は20%近く）、危険域20〜25%は Lovejoy &amp; Nobre（2018）の見立てで、より新しい研究では値が異なることもあります。</span><span class="en">Deforestation has already been cut sharply when policy and demand change. Eating less beef and feed-fed meat buys the forest margin from its tipping point. Brazil is one of the world’s top exporters of beef, soy and chicken. The ~17% is for the whole basin (nearly 20% on the Brazilian side); the 20–25% danger zone is Lovejoy &amp; Nobre’s (2018) assessment, and newer studies may differ.</span></p>
     </div>
 
+    <div class="amz defo reveal" id="forest-soy">
+      <h3><span class="ja">森はなぜ切られるのか ― 牧草地と、えさの大豆</span><span class="en">Why forests fall — pasture, and soy for feed</span></h3>
+      <p style="margin:0"><span class="ja">世界で失われる森の<b>約95%は熱帯</b>です。熱帯で森のあとに何がつくられたかを見ると、いちばん多いのは<b>牛の牧草地</b>。そして、森を切って広がる大豆の大部分は、<b>家畜のえさ</b>になります。</span><span class="en">About <b>95% of the world’s deforestation happens in the tropics</b>. Look at what replaces tropical forest and the biggest answer is <b>cattle pasture</b>. And most of the soy that spreads into cleared land ends up as <b>animal feed</b>.</span></p>
+      <h4><span class="ja">熱帯の森林減少、森のあとに何がつくられたか</span><span class="en">Tropical deforestation, by what replaced the forest</span></h4>
+      <p class="small" style="margin:2px 0 0"><span class="ja">年約520万 ha（2010〜2014年の平均）＝100%</span><span class="en">About 5.2 million ha a year (2010–2014 average) = 100%</span></p>
+      <div class="dbar" role="img" aria-label="牛の牧草地41%、油糧作物18%、木材・紙13%、穀物9%、その他19%"><span style="width:40.7%;background:#8a5a3c">41%</span><span style="width:18.4%;background:#d08b2c">18%</span><span style="width:13.1%;background:#7a6f5a">13%</span><span style="width:8.6%;background:#b5a14a"></span><span style="width:19.2%;background:#8b8f96">19%</span></div>
+      <div class="alegend"><span><i style="background:#8a5a3c"></i><span class="ja">牛の牧草地 41%</span><span class="en">Cattle pasture 41%</span></span><span><i style="background:#d08b2c"></i><span class="ja">油糧作物（パーム油・大豆など）18%</span><span class="en">Oilseeds (palm oil, soy…) 18%</span></span><span><i style="background:#7a6f5a"></i><span class="ja">木材・紙 13%</span><span class="en">Timber & paper 13%</span></span><span><i style="background:#b5a14a"></i><span class="ja">穀物 9%</span><span class="en">Cereals 9%</span></span><span><i style="background:#8b8f96"></i><span class="ja">その他の作物 19%</span><span class="en">Other crops 19%</span></span></div>
+      <h4><span class="ja">世界の大豆は、どこへ行くのか</span><span class="en">Where the world’s soy goes</span></h4>
+      <p class="small" style="margin:2px 0 0"><span class="ja">2018年、世界の大豆の使い道＝100%</span><span class="en">Uses of the world’s soy, 2018 = 100%</span></p>
+      <div class="dbar" role="img" aria-label="家畜のえさ77%、食用油など約13%、豆腐・豆乳など7%、工業・燃料約4%"><span style="width:77%;background:#b8402f">77%</span><span style="width:13%;background:#c98a1e">13%</span><span style="width:7%;background:#2f6b4f"></span><span style="width:3%;background:#8b8f96"></span></div>
+      <div class="alegend"><span><i style="background:#b8402f"></i><span class="ja"><b style="color:var(--ink)">家畜のえさ 77%</b>（鶏37%・豚約20%・養殖魚6%など）</span><span class="en"><b style="color:var(--ink)">Animal feed 77%</b> (poultry 37%, pigs ~20%, farmed fish 6%…)</span></span><span><i style="background:#c98a1e"></i><span class="ja">食用油など 約13%</span><span class="en">Cooking oil etc. ~13%</span></span><span><i style="background:#2f6b4f"></i><span class="ja">豆腐・豆乳・納豆・枝豆など 7%</span><span class="en">Tofu, soy milk, natto, edamame… 7%</span></span><span><i style="background:#8b8f96"></i><span class="ja">工業・燃料 約4%</span><span class="en">Industry & fuel ~4%</span></span></div>
+      <div class="guide"><span class="gchar" data-mood="smile"></span><p class="bubble"><span class="ja">「大豆を食べると森が減る」と思われがちだけど、じつは逆。大豆の4分の3は家畜のえさだから、<b>肉を減らすと、必要な大豆も減る</b>んだ。</span><span class="en">People often think eating soy destroys forests. It’s the other way round: three-quarters of soy feeds animals, so <b>eating less meat means less soy is needed</b>.</span></p></div>
+      <div class="facts">
+        <div><b class="num" style="color:var(--red)"><span class="ja">約6割</span><span class="en">~60%</span></b><span class="ja">熱帯の森林破壊のうち、<b>牛肉・大豆・パーム油</b>によるもの</span><span class="en">of tropical deforestation is driven by <b>beef, soy and palm oil</b></span></div>
+        <div><b class="num" style="color:var(--red)"><span class="ja">年26億 t</span><span class="en">2.6 Gt/yr</span></b><span class="ja">熱帯で農地・植林のために森を切ることで出るCO₂。<b>世界のCO₂排出の約6.5%</b>にあたります</span><span class="en">of CO₂ from clearing tropical forest for farms and plantations — <b>about 6.5% of global CO₂ emissions</b></span></div>
+        <div><b class="num"><span class="ja">約3〜4割</span><span class="en">29–39%</span></b><span class="ja">そのうち、<b>輸出された産物</b>のために出た分。森を切る原因は、輸入する国の食卓にもつながっています</span><span class="en">of those emissions are linked to <b>exported products</b> — the causes reach the dinner tables of importing countries</span></div>
+      </div>
+      <div class="three">
+        <span class="ja"><b>森を切ることは、気候に「三重」に効きます。</b></span><span class="en"><b>Clearing forest hits the climate three ways.</b></span>
+        <ol>
+          <li><span class="ja">木と土にたまっていた炭素が、CO₂として出ていく（排出）</span><span class="en">Carbon stored in trees and soil escapes as CO₂ (emissions)</span></li>
+          <li><span class="ja">これからCO₂を吸ってくれるはずの森がなくなる（吸収源を失う）</span><span class="en">The forest that would have kept absorbing CO₂ is gone (a lost sink)</span></li>
+          <li><span class="ja">上で見たアマゾンのように、森全体が限界（ティッピング・ポイント）に近づく</span><span class="en">Whole forests, like the Amazon above, move closer to a tipping point</span></li>
+        </ol>
+      </div>
+      <p class="small" style="margin:12px 0 0"><span class="ja"><b>データの限界：</b>森林減少の内訳は Pendrill ら（2019）による2010〜2014年の推計で、熱帯のみ、森が直接何に変わったかだけを数えています。大豆畑が牧草地を押しのけ、その牧草地が森の奥へ移るといった<b>間接的な影響は含まれず</b>、大豆の役割は過小評価されている可能性があります。2006年のアマゾン大豆モラトリアム以降、ブラジルの大豆の拡大はアマゾンから、サバンナの<b>セラード</b>へ移りました（2015年、アマゾン13%・セラード48%）。森林の劣化（伐採や火災による傷み）も含みません。大豆の使い道は2018年の値で、四捨五入のため合計は100%になりません。排出量と貿易の割合は Pendrill ら（2019）、そのほかは Our World in Data「Drivers of deforestation」より。パーム油は油糧作物の最大部分ですが、土地あたりの収量が高く、単純な不買はかえって土地を増やしかねません（下の「静かな戦争」で解説しています）。</span><span class="en"><b>Limits of the data:</b> the breakdown is Pendrill et al. (2019) for 2010–2014, tropics only, counting only what the forest was directly turned into. <b>Indirect effects are not included</b> — such as soy displacing pasture, which then moves into the forest — so soy’s role may be underestimated. Since the 2006 Amazon Soy Moratorium, Brazil’s soy expansion has shifted from the Amazon to the <b>Cerrado</b> savanna (in 2015: 13% Amazon, 48% Cerrado). Forest degradation (logging, fire damage) is not counted. Soy uses are for 2018 and don’t add to exactly 100% because of rounding. Emissions and trade shares: Pendrill et al. (2019); the rest: Our World in Data, “Drivers of deforestation”. Palm oil is the largest part of oilseeds, but it yields so much per hectare that a simple boycott can end up using more land (explained on The Slow War, below).</span></p>
+      <a class="rwcard swcard" href="https://tamorist.github.io/slow-war/nature.html#forests" data-sw target="_blank" rel="noopener">
+        <small><span class="ja">姉妹サイト「静かな戦争」</span><span class="en">Sister site · The Slow War</span></small>
+        <b><span class="ja">炭素だけではない ― 食べ物と自然</span><span class="en">Beyond Carbon — food and nature</span></b>
+        <span class="d"><span class="ja">世界の森の3分の1はすでに失われ、その半分は最近100年のこと。森が消える理由、パーム油の問題、弱まりはじめた陸と海のCO₂の吸収源、食べ方ごとに必要な農地まで。このサイトの土台になったデータを、くわしく見られます。</span><span class="en">A third of the world’s forests are already gone — half of that in the last century. Why forests are lost, the palm oil question, the weakening land and ocean carbon sinks, and how much farmland each diet needs: the data behind this site, in depth.</span></span>
+        <span class="go"><span class="ja">森と吸収源のページへ ↗</span><span class="en">Forests and carbon sinks ↗</span></span>
+      </a>
+    </div>
+
     <div class="land reveal">
       <h3><span class="ja">世界中が植物性の食事になったら</span><span class="en">If the whole world ate plant-based</span></h3>
       <p class="small" style="margin:0"><span class="ja">必要な農地（億 ha）。Poore &amp; Nemecek 2018 をもとにした Our World in Data の推計。</span><span class="en">Farmland needed (billion ha). Our World in Data, based on Poore &amp; Nemecek 2018.</span></p>
@@ -1028,6 +1072,8 @@
       <li><a href="https://doi.org/10.1073/pnas.2204892120">Greenspoon, L. et al. (2023). The global biomass of wild mammals. PNAS 120: e2204892120</a> <span class="use"><span class="ja">家畜 約630 Mt（うち牛 約420 Mt）、人間 約390 Mt、野生の陸の哺乳類 約20 Mt（95%区間13〜38 Mt、1人あたり約3 kg）、野生の海の哺乳類 約40 Mt</span><span class="en">Livestock ~630 Mt (cattle ~420), humans ~390, wild land mammals ~20 Mt (13–38; ~3 kg per person), wild marine mammals ~40 Mt</span></span></li>
       <li><a href="https://doi.org/10.1073/pnas.1711842115">Bar-On, Y.M., Phillips, R. &amp; Milo, R. (2018). The biomass distribution on Earth. PNAS 115: 6506–6511</a> <span class="use"><span class="ja">家畜 0.1、人間 0.06、野生の哺乳類 0.007 Gt C（60%・36%・4%）。飼われている鳥 0.005、野鳥 0.002 Gt C</span><span class="en">Livestock 0.1, humans 0.06, wild mammals 0.007 Gt C (60/36/4%); poultry 0.005 vs wild birds 0.002 Gt C</span></span></li>
       <li><a href="https://doi.org/10.1126/science.aaq0216">Poore, J. &amp; Nemecek, T. (2018). Reducing food’s environmental impacts through producers and consumers. Science 360: 987–992</a>; <a href="https://ourworldindata.org/environmental-impacts-of-food">Our World in Data: Environmental impacts of food</a> <span class="use"><span class="ja">食材別の温室効果ガス・土地・水・富栄養化、農地77%でカロリー18%・たんぱく質37%、食の排出の内訳（畜産・漁業31%＋家畜の土地利用16%＋飼料6%）、食べ方別の農地</span><span class="en">Per-food footprints; 77% of farmland for 18% of calories and 37% of protein; food-emission breakdown; land use by diet</span></span></li>
+      <li><a href="https://doi.org/10.1016/j.gloenvcha.2019.03.002">Pendrill, F. et al. (2019). Agricultural and forestry trade drives large share of tropical deforestation emissions. Global Environmental Change 56: 1–10</a> <span class="use"><span class="ja">熱帯の森林破壊による排出 年約26億 t CO₂（2010〜2014年）、その29〜39%が国際貿易による。世界のCO₂の約6.5%という比較は <a href="https://ourworldindata.org/carbon-deforestation-trade">Our World in Data</a></span><span class="en">Tropical deforestation emissions ~2.6 Gt CO₂/yr (2010–2014); 29–39% driven by international trade. The 6.5%-of-global-CO₂ comparison is from <a href="https://ourworldindata.org/carbon-deforestation-trade">Our World in Data</a></span></span></li>
+      <li><a href="https://ourworldindata.org/drivers-of-deforestation">Ritchie, H. (2021). Drivers of deforestation. Our World in Data</a> <span class="use"><span class="ja">森林減少の95%が熱帯、牛肉・大豆・パーム油で約6割、大豆の77%が飼料・7%が直接の食用（2018年）、セラードへの移動</span><span class="en">95% of deforestation in the tropics; beef, soy and palm ~60%; 77% of soy for feed, 7% eaten directly (2018); shift to the Cerrado</span></span></li>
       <li><a href="https://ourworldindata.org/grapher/deforestation-by-commodity">Pendrill, F. et al. (2019) via Our World in Data</a> <span class="use"><span class="ja">熱帯の森林破壊の41%が牛の牧草地</span><span class="en">41% of tropical deforestation from cattle pasture</span></span></li>
       <li><a href="https://doi.org/10.3389/fpsyg.2019.02323">Parncutt, R. (2019). Frontiers in Psychology 10: 2323</a>; <a href="https://doi.org/10.3390/en16166074">Pearce, J.M. &amp; Parncutt, R. (2023). Energies 16: 6074</a> <span class="use"><span class="ja">1,000トン・ルール（炭素1,000 tで将来の死者1人、幅300〜3,000 t）</span><span class="en">The 1,000-ton rule (one future death per 1,000 t carbon; 300–3,000 t)</span></span></li>
       <li><a href="https://www.iarc.who.int/wp-content/uploads/2018/07/pr240_E.pdf">IARC (2015). Monographs evaluate consumption of red meat and processed meat</a> <span class="use"><span class="ja">加工肉 Group 1、赤身肉 2A、50 g/日で大腸がん18%</span><span class="en">Processed meat Group 1, red meat 2A, 18% per 50 g/day</span></span></li>
@@ -1482,6 +1528,7 @@ function setLang(l) {
 }
 function setShare() {
   const text = lang === 'ja' ? '毎年、830億の動物が食べるために殺されている。一人の完璧なヴィーガンより、肉を半分にする仲間を。' : '83 billion land animals are killed for food every year. Not one perfect vegan — many people eating half as much meat.';
+  document.querySelectorAll('[data-sw]').forEach(a => (a.href = 'https://tamorist.github.io/slow-war/nature.html' + (lang === 'ja' ? '?lang=ja' : '') + '#forests'));
   document.querySelectorAll('[data-rw]').forEach(a => (a.href = 'https://tamorist.github.io/rewrite/' + (lang === 'ja' ? '?lang=ja' : '')));
   $('shareX').href = 'https://x.com/intent/post?text=' + encodeURIComponent(text) + '&url=' + encodeURIComponent(shareUrl());
 }
