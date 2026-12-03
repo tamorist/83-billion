@@ -216,6 +216,21 @@
   .yrs { display: flex; gap: 6px; flex-wrap: wrap; margin: 4px 0 8px; }
   .yrs button { font: inherit; font-size: 12px; background: transparent; color: #bdbab1; border: 1px solid #3a3f39; border-radius: 999px; padding: 4px 11px; cursor: pointer; }
   .yrs button[aria-pressed="true"] { background: #efece4; color: var(--dark); font-weight: 700; }
+  .how { list-style: none; padding: 0; margin: 22px 0 0; display: grid; grid-template-columns: 1fr; gap: 10px; }
+  @media (min-width: 860px) { .how { grid-template-columns: repeat(3, 1fr); } }
+  .how li { display: flex; gap: 12px; align-items: flex-start; background: #1b1e1a; border: 1px solid #2c302b; border-radius: 14px; padding: 14px 16px; font-size: 14px; line-height: 1.6; color: #bdbab1; }
+  .how li > b, .stp i { flex: none; display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: #8fcfa9; color: var(--dark); font-weight: 900; font-style: normal; font-size: 15px; }
+  .how strong { display: block; color: #efece4; font-size: 15px; margin-bottom: 2px; }
+  .how em, .swap em { font-style: normal; color: #8fcfa9; font-weight: 700; }
+  .stp { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin: 0 0 6px; font-size: 16px; font-weight: 700; color: #efece4; }
+  .yrs.big button { font-size: 15px; padding: 7px 18px; }
+  .swap { margin-top: 18px; padding-top: 14px; border-top: 1px solid #2c302b; font-size: 14px; line-height: 1.6; color: #bdbab1; }
+  .swap .bar { display: flex; height: 14px; border-radius: 7px; overflow: hidden; margin: 8px 0 6px; background: #3a3f39; }
+  .swap .bar i { background: #c98a6b; }
+  .swap .bar i + i { background: #8fcfa9; }
+  .swap .lg { display: flex; justify-content: space-between; gap: 10px; font-size: 13px; }
+  .swap .lg span:first-child { color: #e0a989; }
+  .swap .lg span:last-child { color: #8fcfa9; text-align: right; }
   .animals { display: flex; flex-wrap: wrap; gap: 2px; margin-top: 10px; font-size: 13px; line-height: 1; max-height: 210px; overflow: hidden; }
   .calc .small { color: #807d75; }
   .calc a { color: #8fcfa9; }
@@ -859,16 +874,25 @@
     <p class="eyebrow" style="color:#807d75"><span class="ja">あなたのお皿</span><span class="en">Your plate</span></p>
     <h2><span class="ja">あなたが替えると、何が変わる？</span><span class="en">What changes if you switch?</span></h2>
     <div class="guide"><span class="gchar" data-mood="happy"></span><p class="bubble"><span class="ja">あなたの選びかえで、何が変わるか見てみよう。<b>小さな一歩も、積み重ねると大きい</b>よ。</span><span class="en">Let’s see what your changes can do. <b>Small steps add up</b>.</span></p></div>
-    <p class="lead narrow"><span class="ja">1週間に肉や魚がメインの食事が何回あるかを選んでください。そのうち半分、または7割を豆腐や豆に替えたときの違いを計算します（1食の主菜 肉・魚120 g、豆腐150 g）。一緒に同じことをする人の数も選べます。</span><span class="en">How many meals a week have meat or fish as the main dish? We work out what changes if half or 70% of them are made with tofu or beans instead (120 g meat/fish vs 150 g tofu per meal). You can also add people who do the same with you.</span></p>
+    <ol class="how">
+      <li><b>1</b><span><span class="ja"><strong>いまの食事を入れる</strong>ふだんの1週間で、肉や魚が<em>メインのおかず</em>になる食事は何回？（牛・豚・鶏・魚ごとに）</span><span class="en"><strong>Enter what you eat now</strong>In a normal week, how many meals have meat or fish as <em>the main dish</em>? (beef, pork, chicken, fish)</span></span></li>
+      <li><b>2</b><span><span class="ja"><strong>どれだけ替えるか選ぶ</strong>その回数の<em>半分</em>か<em>7割</em>を、豆腐や豆のおかずに替えます</span><span class="en"><strong>Choose how much to switch</strong><em>Half</em> or <em>70%</em> of those meals get tofu or beans as the main dish instead</span></span></li>
+      <li><b>3</b><span><span class="ja"><strong>変わる量を見る</strong>救える動物、減らせる温室効果ガス、空く土地、節約できる水</span><span class="en"><strong>See what changes</strong>Animals spared, greenhouse gases avoided, land freed, water saved</span></span></li>
+    </ol>
     <div class="calc-grid">
-      <div class="panel" id="sliders"></div>
+      <div class="panel">
+        <p class="stp"><i>1</i><span class="ja">いまの食事（1週間の回数）</span><span class="en">What you eat now (meals a week)</span></p>
+        <div id="sliders"></div>
+        <div class="swap" id="swap"></div>
+      </div>
       <div class="panel out">
-        <div class="small" style="margin-bottom:4px"><span class="ja">どれだけ減らす？</span><span class="en">How much less?</span></div>
-        <div class="yrs" id="cuts"></div>
+        <p class="stp"><i>2</i><span class="ja">どれだけ替える？</span><span class="en">How much to switch?</span></p>
+        <div class="yrs big" id="cuts"></div>
         <div class="small" style="margin-bottom:4px"><span class="ja">期間</span><span class="en">Period</span></div>
         <div class="yrs" id="yrs"></div>
         <div class="small" style="margin-bottom:4px"><span class="ja">あなたと一緒に同じことをする人</span><span class="en">People doing the same with you</span></div>
         <div class="yrs" id="frs"></div>
+        <p class="stp" style="margin-top:18px"><i>3</i><span class="ja">変わる量</span><span class="en">What changes</span> <span class="small" id="stpSum" style="font-weight:400"></span></p>
         <div class="row"><span class="k"><span class="ja">救える動物</span><span class="en">Animals spared</span></span><span class="v num" id="oAnimals"></span></div>
         <div class="animals" id="oDots" aria-hidden="true"></div>
         <div class="row"><span class="k"><span class="ja">減らせる温室効果ガス</span><span class="en">Greenhouse gases avoided</span></span><span class="v num" id="oGhg"></span></div>
@@ -1338,7 +1362,7 @@ const FRIENDS = [0, 2, 5, 10];
 let friends = 0;
 const ICON = { beef: '🐄', pork: '🐖', chicken: '🐔' };
 function renderSliders() {
-  $('sliders').innerHTML = `<div class="small"><span>${lang === 'ja' ? '1週間に、主菜が次のものになる食事の回数' : 'Meals a week with this as the main dish'}</span></div>` +
+  $('sliders').innerHTML = `<div class="small"><span>${lang === 'ja' ? 'スライダーで、それぞれがメインのおかずになる回数を選んでください' : 'Use the sliders to set how many meals have each as the main dish'}</span></div>` +
     MEALS.map(k => `<div class="srow"><label for="s-${k}">${NAMES[lang][k]}</label><output class="num" id="o-${k}">${meals[k]}${lang === 'ja' ? ' 回' : ''}</output>
     <input type="range" id="s-${k}" min="0" max="14" step="1" value="${meals[k]}" data-k="${k}"></div>`).join('');
   $('cuts').innerHTML = CUTS.map(c => `<button aria-pressed="${c === cut}" data-cut="${c}">${lang === 'ja' ? (c === 1 ? 'すべて' : c === 0.5 ? '半分' : '7割') : (c === 1 ? 'All' : c === 0.5 ? 'Half' : '70%')}</button>`).join('');
@@ -1380,6 +1404,21 @@ function calc() {
       : `${friends ? `If you and ${friends} others replace` : 'Replace'} ${cutEn} of your meat and fish with plants, ${friends ? 'then' : 'and'} over ${years} year${years > 1 ? 's' : ''} <b>${fmt(animals)} animals</b> get to live.${team} And if <b>about ${fmt(people)} people</b> made the same switch, that would prevent <b>one</b> future climate death. If everyone in Japan (124 million) did: <b>about ${fmt(japan)}</b>.`)
     + `<span class="est">${ja ? '私たちの概算' : 'our estimate'}</span>`;
   for (const k of MEALS) { const o = $('o-' + k); if (o) o.textContent = meals[k] + (ja ? ' 回' : ''); }
+  // いま → 替えたあと（1人・1週間）
+  const sw = n * cut, keep = n - sw, d1 = v => fmt(v, v % 1 ? 1 : 0);
+  const yrMeat = n * 52 * PORTION * cut, yrTofu = n * 52 * TOFU * cut;
+  $('swap').innerHTML = n === 0
+    ? (ja ? 'いまは肉・魚がメインの食事がありません。' : 'No meat or fish main dishes right now.')
+    : ((ja
+      ? `いま、肉・魚がメインの食事は<b>週${n}回</b>。その${cutJa}、<em>週${d1(sw)}回</em>を豆腐・豆のおかずに替えると：`
+      : `Right now: <b>${n} meals a week</b> with meat or fish. Switch ${cutEn}, <em>${d1(sw)} a week</em>, to tofu or beans:`)
+      + `<div class="bar" aria-hidden="true"><i style="width:${(1 - cut) * 100}%"></i><i style="width:${cut * 100}%"></i></div>`
+      + `<div class="lg"><span>${ja ? `肉・魚 週${d1(keep)}回` : `Meat/fish ${d1(keep)}/week`}</span><span>${ja ? `豆腐・豆 週${d1(sw)}回` : `Tofu/beans ${d1(sw)}/week`}</span></div>`
+      + `<p class="small" style="margin:8px 0 0">${ja
+        ? `1食の主菜を肉・魚120 g、豆腐150 gとすると、1年で肉・魚<b>約${fmt(yrMeat)} kg</b>が豆腐<b>約${fmt(yrTofu)} kg</b>に替わります。③の結果は、これを期間と人数の分だけ足し合わせた差です。`
+        : `With 120 g of meat/fish or 150 g of tofu per main dish, that’s <b>about ${fmt(yrMeat)} kg</b> of meat and fish a year replaced by <b>about ${fmt(yrTofu)} kg</b> of tofu. The results in step 3 add this up over the period and the number of people.`}</p>`);
+  const pplTxt = ppl === 1 ? (ja ? 'あなた1人' : 'you') : (ja ? `${ppl}人` : `${ppl} people`);
+  $('stpSum').textContent = ja ? `（${pplTxt}・${years}年の合計）` : `(${pplTxt}, ${years} year${years > 1 ? 's' : ''} in total)`;
 }
 
 // ---- protein foods（日本食品標準成分表 八訂 増補2023年：可食部100 gあたりのたんぱく質 p × 1回分の重さ w）
