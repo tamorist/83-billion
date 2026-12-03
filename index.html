@@ -232,12 +232,22 @@
   .swap .lg { display: flex; justify-content: space-between; gap: 10px; font-size: 13px; }
   .swap .lg span:first-child { color: #e0a989; }
   .swap .lg span:last-child { color: #8fcfa9; text-align: right; }
-  .out .row:has(+ .courts) { border-bottom: 0; padding-bottom: 6px; }
-  .courts { padding: 2px 0 12px; border-bottom: 1px solid #2c302b; }
-  .courts .cg { display: flex; flex-wrap: wrap; gap: 3px; max-height: 260px; overflow: hidden; }
-  .courts i { display: inline-block; width: 24px; height: 13px; background: #4f8a5b linear-gradient(90deg, transparent 11.5px, #e8efe2 11.5px, #e8efe2 12.5px, transparent 12.5px); border: 1px solid #e8efe2; border-radius: 2px; box-sizing: border-box; vertical-align: -2px; }
-  .courts i.part { border-right-style: dashed; opacity: .8; }
-  .courts p { margin: 8px 0 0; }
+  .out .row:has(+ .ig) { border-bottom: 0; padding-bottom: 6px; }
+  .ig { padding: 2px 0 12px; border-bottom: 1px solid #2c302b; }
+  .out .ig:last-child { border-bottom: 0; padding-bottom: 0; }
+  .ig .cg { display: flex; flex-wrap: wrap; align-items: center; gap: 3px; max-height: 260px; overflow: hidden; }
+  .ig p { margin: 8px 0 0; }
+  .ig i { display: inline-block; box-sizing: border-box; vertical-align: -2px; flex: none; }
+  .ig i.court { width: 24px; height: 13px; background: #4f8a5b linear-gradient(90deg, transparent 11.5px, #e8efe2 11.5px, #e8efe2 12.5px, transparent 12.5px); border: 1px solid #e8efe2; border-radius: 2px; }
+  .ig i.co2 { width: 13px; height: 13px; background: #8e969c; border-radius: 4px; }
+  .ig i.tub { width: 20px; height: 11px; background: #5f9fd3; border-radius: 2px 2px 7px 7px; border-top: 2px solid #cfe3f3; }
+  .ig i.part { opacity: .75; }
+  .ig i.court.part { border-right-style: dashed; }
+  /* まとめアイコン：10・100・1000 は大きく、枠の色を変える */
+  .ig i.t1, .ig i.t2, .ig i.t3 { zoom: 1.3; border: 2px solid #e6c35c; }
+  .ig i.t2 { border-color: #f08a5d; }
+  .ig i.t3 { border-color: #c48ad8; }
+  .ig i.tub.t1, .ig i.tub.t2, .ig i.tub.t3 { border-top-width: 2px; }
   .animals { display: flex; flex-wrap: wrap; gap: 2px; margin-top: 10px; font-size: 13px; line-height: 1; max-height: 210px; overflow: hidden; }
   .calc .small { color: #807d75; }
   .calc a { color: #8fcfa9; }
@@ -905,9 +915,11 @@
         <div class="row"><span class="k"><span class="ja">救える動物</span><span class="en">Animals spared</span></span><span class="v num" id="oAnimals"></span></div>
         <div class="animals" id="oDots" aria-hidden="true"></div>
         <div class="row"><span class="k"><span class="ja">減らせる温室効果ガス</span><span class="en">Greenhouse gases avoided</span></span><span class="v num" id="oGhg"></span></div>
+        <div class="ig" id="oGhgIc"></div>
         <div class="row"><span class="k"><span class="ja">空く土地</span><span class="en">Land freed</span></span><span class="v num" id="oLand"></span></div>
-        <div class="courts" id="oCourts"></div>
+        <div class="ig" id="oLandIc"></div>
         <div class="row"><span class="k"><span class="ja">節約できる水</span><span class="en">Fresh water saved</span></span><span class="v num" id="oWater"></span></div>
+        <div class="ig" id="oWaterIc"></div>
       </div>
     </div>
     <p class="big-msg" id="oMsg"></p>
@@ -1379,6 +1391,16 @@ function renderSliders() {
   $('yrs').innerHTML = YEARS.map(y => `<button aria-pressed="${y === years}" data-y="${y}">${y}${lang === 'ja' ? ' 年' : (y === 1 ? ' year' : ' years')}</button>`).join('');
   $('frs').innerHTML = FRIENDS.map(f => `<button aria-pressed="${f === friends}" data-fr="${f}">${f === 0 ? (lang === 'ja' ? 'あなただけ' : 'Just you') : (lang === 'ja' ? `＋${f}人` : `+${f}`)}</button>`).join('');
 }
+function iconRow(id, count, cls, w, unitTxt, note) {
+  const el = $(id); if (!el) return;
+  if (!(count >= 0.05)) { el.innerHTML = ''; return; }
+  let unit = 1; while (count / unit > 200) unit *= 10;
+  const tier = unit === 1 ? '' : ` t${Math.min(3, Math.log10(unit))}`, cn = count / unit;
+  let h = '';
+  for (let i = 0; i < Math.floor(cn); i++) h += `<i class="${cls}${tier}"></i>`;
+  if (cn % 1 >= 0.05) h += `<i class="${cls}${tier} part" style="width:${((cn % 1) * w).toFixed(1)}px"></i>`;
+  el.innerHTML = `<div class="cg" aria-hidden="true">${h}</div><p class="small"><i class="${cls}${tier}"></i> ${lang === 'ja' ? '1つ＝' : '1 = '}${unitTxt(unit)}${lang === 'ja' ? '。' : '. '}${note}</p>`;
+}
 function calc() {
   let ghg = 0, land = 0, water = 0, animals = 0, n = 0;
   const per = {}, ppl = 1 + friends;
@@ -1396,13 +1418,13 @@ function calc() {
   $('oDots').textContent = dots.join('') + (animals > 400.5 ? ' …' : '');
   $('oGhg').innerHTML = ghg >= 1000 ? `${fmt(ghg / 1000, 1)} t<small>CO₂e</small>` : `${fmt(ghg)} kg<small>CO₂e</small>`;
   $('oLand').innerHTML = `${fmt(land)} m²<small>${ja ? `テニスコート約${fmt(land / 261, 1)}面分（1年間）` : `≈ ${fmt(land / 261, 1)} tennis courts (for a year)`}</small>`;
-  // テニスコート（約261 m²）を並べて見せる。多いときは1つ＝10面・100面にまとめる
-  const courts = Math.max(0, land / 261), unit = courts > 2000 ? 100 : courts > 200 ? 10 : 1, cn = courts / unit;
-  let ch = '';
-  for (let i = 0; i < Math.floor(cn); i++) ch += '<i></i>';
-  if (cn % 1 >= 0.05) ch += `<i class="part" style="width:${(cn % 1) * 24}px"></i>`;
-  $('oCourts').innerHTML = courts < 0.05 ? '' : `<div class="cg" role="img" aria-label="${ja ? `テニスコート約${fmt(courts, 1)}面` : `about ${fmt(courts, 1)} tennis courts`}">${ch}</div>`
-    + `<p class="small">${ja ? `<i></i> 1つ＝テニスコート${unit === 1 ? '1面（約261 m²）' : `${unit}面`}。${years}年分を足すと、1年間これだけの土地が空くのと同じです（毎年なら約${fmt(courts / years, 1)}面分ずつ）。` : `<i></i> 1 = ${unit === 1 ? 'one tennis court (~261 m²)' : `${unit} tennis courts`}. Added up over ${years} year${years > 1 ? 's' : ''}, it equals this much land freed for one year (about ${fmt(courts / years, 1)} courts each year).`}</p>`;
+  // アイコンで量を見せる。多いときは 1つ＝10・100・1000 にまとめ、色を変える
+  iconRow('oGhgIc', ghg / 100, 'co2', 13, u => u >= 10 ? (ja ? `CO₂換算 ${fmt(u / 10)} t` : `${fmt(u / 10)} t CO₂e`) : (ja ? 'CO₂換算 100 kg' : '100 kg CO₂e'),
+    ja ? `日本人1人の1年分の排出（約8.6 t）の約${fmt(ghg / 1000 / 8.6, 1)}年分です。` : `That’s about ${fmt(ghg / 1000 / 8.6, 1)} years of an average Japanese person’s emissions (~8.6 t a year).`);
+  const courts = land / 261;
+  iconRow('oLandIc', courts, 'court', 24, u => ja ? `テニスコート${fmt(u)}面（${u === 1 ? '約261 m²' : `約${fmt(u * 261)} m²`}）` : `${fmt(u)} tennis court${u > 1 ? 's' : ''} (~${fmt(u * 261)} m²)`,
+    ja ? `${years}年分を足すと、1年間これだけの土地が空くのと同じです（毎年なら約${fmt(courts / years, 1)}面分ずつ）。` : `Added up over ${years} year${years > 1 ? 's' : ''}, it equals this much land freed for one year (about ${fmt(courts / years, 1)} courts each year).`);
+  iconRow('oWaterIc', water / 200, 'tub', 20, u => ja ? `浴槽${fmt(u)}杯（約${fmt(u * 200)} L）` : `${fmt(u)} bathtub${u > 1 ? 's' : ''} (~${fmt(u * 200)} L)`, '');
   $('oWater').innerHTML = `${fmt(water / 1000, water < 10000 ? 1 : 0)} m³<small>${ja ? `浴槽 約${fmt(water / 200)}杯分` : `≈ ${fmt(water / 200)} bathtubs`}</small>`;
   // 将来の死者 1人 = CO₂ 3,664 t → 何人が同じ選択をすると1人を救えるか
   // 1人あたりで計算（仲間の人数で割り戻す）
